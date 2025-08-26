@@ -1,0 +1,51 @@
+{
+  "language": {
+    "code": "en",
+    "name": "English",
+    "flag": "🇺🇸"
+  },
+  "ui": {
+    "title": "Advanced Text Formatter",
+    "subtitle": "Professional tool to format and improve your texts",
+    "originalTextTitle": "📝 Original Text",
+    "formattedTextTitle": "✅ Formatted Text",
+    "keyboardShortcuts": "⌨️ Keyboard shortcuts:",
+    "buttons": {
+      "format": "✨ Format Text",
+      "clear": "🗑️ Clear",
+      "copy": "📋 Copy Result",
+      "copyShort": "Copy"
+    },
+    "stats": {
+      "characters": "Characters:",
+      "words": "Words:",
+      "paragraphs": "Paragraphs:"
+    },
+    "shortcuts": {
+      "format": "Format",
+      "clear": "Clear",
+      "copy": "Copy result"
+    }
+  },
+  "options": {
+    "doubleLineBreak": "Double line break after period",
+    "removeExtraSpaces": "Remove extra spaces",
+    "capitalizeSentences": "Capitalize sentence beginnings",
+    "fixPunctuation": "Fix spacing in punctuation",
+    "dotsToCommasInDialogue": "Replace dots with commas in dialogues"
+  },
+  "messages": {
+    "enterText": "⚠️ Please enter some text to format",
+    "textFormatted": "✅ Text formatted successfully",
+    "textCleared": "🗑️ Text cleared",
+    "textCopied": "📋 Text copied to clipboard",
+    "noTextToCopy": "⚠️ No text to copy"
+  },
+  "placeholders": {
+    "inputText": "Paste your text here to format...",
+    "outputText": "The formatted text will appear here..."
+  },
+  "languageSelector": {
+    "tooltip": "Change language / Cambiar idioma"
+  }
+}

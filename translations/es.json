@@ -1,0 +1,51 @@
+{
+  "language": {
+    "code": "es",
+    "name": "Español",
+    "flag": "🇪🇸"
+  },
+  "ui": {
+    "title": "Formateador de Texto Avanzado",
+    "subtitle": "Herramienta profesional para formatear y mejorar tus textos",
+    "originalTextTitle": "📝 Texto Original",
+    "formattedTextTitle": "✅ Texto Formateado",
+    "keyboardShortcuts": "⌨️ Atajos de teclado:",
+    "buttons": {
+      "format": "✨ Formatear Texto",
+      "clear": "🗑️ Limpiar",
+      "copy": "📋 Copiar Resultado",
+      "copyShort": "Copiar"
+    },
+    "stats": {
+      "characters": "Caracteres:",
+      "words": "Palabras:",
+      "paragraphs": "Párrafos:"
+    },
+    "shortcuts": {
+      "format": "Formatear",
+      "clear": "Limpiar",
+      "copy": "Copiar resultado"
+    }
+  },
+  "options": {
+    "doubleLineBreak": "Doble salto de línea después de punto",
+    "removeExtraSpaces": "Eliminar espacios extra",
+    "capitalizeSentences": "Capitalizar inicio de frases",
+    "fixPunctuation": "Corregir espacios en puntuación",
+    "dotsToCommasInDialogue": "Reemplazar puntos por comas en diálogos"
+  },
+  "messages": {
+    "enterText": "⚠️ Por favor, ingresa algún texto para formatear",
+    "textFormatted": "✅ Texto formateado correctamente",
+    "textCleared": "🗑️ Texto limpiado",
+    "textCopied": "📋 Texto copiado al portapapeles",
+    "noTextToCopy": "⚠️ No hay texto para copiar"
+  },
+  "placeholders": {
+    "inputText": "Pega aquí tu texto para formatear...",
+    "outputText": "El texto formateado aparecerá aquí..."
+  },
+  "languageSelector": {
+    "tooltip": "Cambiar idioma / Change language"
+  }
+}

@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formateador de Texto Avanzado</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+      padding: 30px;
+      text-align: center;
+      color: white;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      font-weight: 300;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .header p {
+      margin: 10px 0 0 0;
+      opacity: 0.9;
+      font-size: 1.1rem;
+    }
+
+    .content {
+      padding: 30px;
+    }
+
+    .input-section, .output-section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #2c3e50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 24px;
+      background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+      border-radius: 2px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 180px;
+      padding: 15px;
+      font-size: 14px;
+      font-family: 'Courier New', monospace;
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      resize: vertical;
+      transition: all 0.3s ease;
+      line-height: 1.6;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #4facfe;
+      box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+    }
+
+    .controls {
+      display: flex;
+      gap: 15px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(79, 172, 254, 0.4);
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: #5a6268;
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: #28a745;
+      color: white;
+    }
+
+    .btn-success:hover {
+      background: #218838;
+      transform: translateY(-1px);
+    }
+
+    .options {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 15px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #4facfe;
+    }
+
+    .checkbox-group label {
+      font-size: 14px;
+      color: #495057;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .resultado {
+      background: #f8f9fa;
+      padding: 20px;
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      min-height: 100px;
+      max-height: 400px;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .resultado:empty::before {
+      content: 'El texto formateado aparecerá aquí...';
+      color: #6c757d;
+      font-style: italic;
+    }
+
+    .resultado[data-placeholder]:empty::before {
+      content: attr(data-placeholder);
+    }
+
+    .stats {
+      display: flex;
+      gap: 20px;
+      margin-top: 15px;
+      font-size: 13px;
+      color: #6c757d;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      background: #e9ecef;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(79, 172, 254, 0.1);
+      border: 1px solid #4facfe;
+      color: #4facfe;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .copy-btn:hover {
+      background: #4facfe;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .header h1 {
+        font-size: 2rem;
+      }
+
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      button {
+        width: 100%;
+      }
+
+      .options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #28a745;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transform: translateX(400px);
+      transition: transform 0.3s ease;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateX(0);
+    }
+
+    .shortcuts {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f1f3f4;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #666;
+    }
+
+    .shortcuts h4 {
+      margin: 0 0 10px 0;
+      color: #333;
+    }
+
+    .shortcut-item {
+      display: inline-block;
+      margin-right: 15px;
+      margin-bottom: 5px;
+    }
+
+    .key {
+      background: #fff;
+      padding: 2px 6px;
+      border-radius: 3px;
+      border: 1px solid #ccc;
+      font-family: monospace;
+    }
+
+    .language-selector {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1001;
+      background: white;
+      border-radius: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      padding: 5px;
+      display: flex;
+      gap: 5px;
+    }
+
+    .language-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .language-btn:hover {
+      background: #f0f0f0;
+      transform: scale(1.05);
+    }
+
+    .language-btn.active {
+      background: linear-gradient(45deg, #4facfe 0%, #00f2fe 100%);
+      color: white;
+      box-shadow: 0 2px 8px rgba(79, 172, 254, 0.3);
+    }
+
+    .language-flag {
+      font-size: 18px;
+    }
+
+    .language-name {
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .language-selector {
+        top: 10px;
+        right: 10px;
+        flex-direction: column;
+        padding: 3px;
+      }
+
+      .language-btn {
+        padding: 6px 8px;
+        font-size: 14px;
+      }
+
+      .language-name {
+        display: none;
+      }
+
+      .language-flag {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Selector de Idiomas -->
+  <div class="language-selector" title="Cambiar idioma / Change language">
+    <button class="language-btn active" onclick="cambiarIdioma('es')">
+      <span class="language-flag">cl</span>
+      <span class="language-name">ES</span>
+    </button>
+    <button class="language-btn" onclick="cambiarIdioma('en')">
+      <span class="language-flag">🇺🇸</span>
+      <span class="language-name">EN</span>
+    </button>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <h1 id="main-title">Formateador de Texto Avanzado</h1>
+      <p id="main-subtitle">Herramienta profesional para formatear y mejorar tus textos</p>
+    </div>
+
+    <div class="content">
+      <div class="input-section">
+        <div class="section-title" id="original-text-title">📝 Texto Original</div>
+        <textarea id="entrada" placeholder="Pega aquí tu texto para formatear...">"La primera pieza fue encontrada en 2387." explicó Elena, su voz cargada de la gravedad de secretos largamente guardados. "Una sonda de prospección rutinaria en Titán detectó anomalías energéticas en la región polar norte. Lo que encontraron desafió toda comprensión científica conocida."</textarea>
+        
+        <div class="options">
+          <div class="checkbox-group">
+            <input type="checkbox" id="saltoDoble" checked>
+            <label for="saltoDoble" id="option-double-line">Doble salto de línea después de punto</label>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="eliminarEspacios">
+            <label for="eliminarEspacios" id="option-remove-spaces">Eliminar espacios extra</label>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="capitalizarFrases">
+            <label for="capitalizarFrases" id="option-capitalize">Capitalizar inicio de frases</label>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="corregirPuntuacion">
+            <label for="corregirPuntuacion" id="option-fix-punctuation">Corregir espacios en puntuación</label>
+          </div>
+          <div class="checkbox-group">
+            <input type="checkbox" id="puntosComas">
+            <label for="puntosComas" id="option-dots-commas">Reemplazar puntos por comas en diálogos</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn-primary" onclick="formatear()" id="btn-format">✨ Formatear Texto</button>
+        <button class="btn-secondary" onclick="limpiar()" id="btn-clear">🗑️ Limpiar</button>
+        <button class="btn-success" onclick="copiarResultado()" id="btn-copy">📋 Copiar Resultado</button>
+      </div>
+
+      <div class="output-section">
+        <div class="section-title" id="formatted-text-title">✅ Texto Formateado</div>
+        <div class="resultado" id="resultado">
+          <button class="copy-btn" onclick="copiarResultado()" id="btn-copy-short">Copiar</button>
+        </div>
+        <div class="stats">
+          <div class="stat-item"><span id="stat-characters">Caracteres:</span> <span id="caracteres">0</span></div>
+          <div class="stat-item"><span id="stat-words">Palabras:</span> <span id="palabras">0</span></div>
+          <div class="stat-item"><span id="stat-paragraphs">Párrafos:</span> <span id="parrafos">0</span></div>
+        </div>
+      </div>
+
+      <div class="shortcuts">
+        <h4 id="shortcuts-title">⌨️ Atajos de teclado:</h4>
+        <div class="shortcut-item"><span class="key">Ctrl + Enter</span> <span id="shortcut-format">Formatear</span></div>
+        <div class="shortcut-item"><span class="key">Ctrl + L</span> <span id="shortcut-clear">Limpiar</span></div>
+        <div class="shortcut-item"><span class="key">Ctrl + K</span> <span id="shortcut-copy">Copiar resultado</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Sistema de Internacionalización
+    let currentLanguage = 'es';
+    let translations = {};
+
+    // Cargar traducciones
+    async function cargarTraducciones(idioma) {
+      try {
+        const response = await fetch(`translations/${idioma}.json`);
+        if (!response.ok) {
+          throw new Error(`No se pudo cargar el idioma: ${idioma}`);
+        }
+        return await response.json();
+      } catch (error) {
+        console.warn(`Error cargando traducciones para ${idioma}:`, error);
+        // Fallback al español si hay error
+        if (idioma !== 'es') {
+          return await cargarTraducciones('es');
+        }
+        return null;
+      }
+    }
+
+    // Aplicar traducciones a la interfaz
+    function aplicarTraducciones(traduccion) {
+      if (!traduccion) return;
+
+      // Título y subtítulo principales
+      document.getElementById('main-title').textContent = traduccion.ui.title;
+      document.getElementById('main-subtitle').textContent = traduccion.ui.subtitle;
+
+      // Títulos de secciones
+      document.getElementById('original-text-title').textContent = traduccion.ui.originalTextTitle;
+      document.getElementById('formatted-text-title').textContent = traduccion.ui.formattedTextTitle;
+      document.getElementById('shortcuts-title').textContent = traduccion.ui.keyboardShortcuts;
+
+      // Botones
+      document.getElementById('btn-format').textContent = traduccion.ui.buttons.format;
+      document.getElementById('btn-clear').textContent = traduccion.ui.buttons.clear;
+      document.getElementById('btn-copy').textContent = traduccion.ui.buttons.copy;
+      document.getElementById('btn-copy-short').textContent = traduccion.ui.buttons.copyShort;
+
+      // Opciones de formateo
+      document.getElementById('option-double-line').textContent = traduccion.options.doubleLineBreak;
+      document.getElementById('option-remove-spaces').textContent = traduccion.options.removeExtraSpaces;
+      document.getElementById('option-capitalize').textContent = traduccion.options.capitalizeSentences;
+      document.getElementById('option-fix-punctuation').textContent = traduccion.options.fixPunctuation;
+      document.getElementById('option-dots-commas').textContent = traduccion.options.dotsToCommasInDialogue;
+
+      // Estadísticas
+      document.getElementById('stat-characters').textContent = traduccion.ui.stats.characters;
+      document.getElementById('stat-words').textContent = traduccion.ui.stats.words;
+      document.getElementById('stat-paragraphs').textContent = traduccion.ui.stats.paragraphs;
+
+      // Atajos de teclado
+      document.getElementById('shortcut-format').textContent = traduccion.ui.shortcuts.format;
+      document.getElementById('shortcut-clear').textContent = traduccion.ui.shortcuts.clear;
+      document.getElementById('shortcut-copy').textContent = traduccion.ui.shortcuts.copy;
+
+      // Placeholders
+      document.getElementById('entrada').placeholder = traduccion.placeholders.inputText;
+      
+      // Actualizar placeholder del resultado si está vacío
+      if (!document.getElementById('resultado').textContent.trim()) {
+        document.getElementById('resultado').setAttribute('data-placeholder', traduccion.placeholders.outputText);
+      }
+
+      // Tooltip del selector de idiomas
+      document.querySelector('.language-selector').title = traduccion.languageSelector.tooltip;
+    }
+
+    // Cambiar idioma
+    async function cambiarIdioma(idioma) {
+      currentLanguage = idioma;
+      
+      // Actualizar botones del selector
+      document.querySelectorAll('.language-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      document.querySelector(`[onclick="cambiarIdioma('${idioma}')"]`).classList.add('active');
+
+      // Cargar y aplicar traducciones
+      translations[idioma] = await cargarTraducciones(idioma);
+      aplicarTraducciones(translations[idioma]);
+
+      // Guardar preferencia
+      localStorage.setItem('preferredLanguage', idioma);
+    }
+
+    // Inicializar idioma
+    async function inicializarIdioma() {
+      // Obtener idioma guardado o detectar del navegador
+      const savedLanguage = localStorage.getItem('preferredLanguage');
+      const browserLanguage = navigator.language.split('-')[0];
+      
+      let targetLanguage = savedLanguage || browserLanguage;
+      
+      // Verificar si el idioma está disponible
+      const availableLanguages = ['es', 'en'];
+      if (!availableLanguages.includes(targetLanguage)) {
+        targetLanguage = 'es'; // Fallback al español
+      }
+
+      await cambiarIdioma(targetLanguage);
+    }
+
+    // Función de formateo (actualizada para usar traducciones)
+    function formatear() {
+      const texto = document.getElementById("entrada").value;
+      
+      if (!texto.trim()) {
+        const mensaje = translations[currentLanguage]?.messages?.enterText || "⚠️ Por favor, ingresa algún texto para formatear";
+        mostrarToast(mensaje, "#ffc107");
+        return;
+      }
+
+      let resultado = texto;
+
+      // Aplicar formateos según las opciones seleccionadas
+      if (document.getElementById("eliminarEspacios").checked) {
+        // Eliminar espacios múltiples
+        resultado = resultado.replace(/\s+/g, " ");
+        // Eliminar espacios al inicio y final
+        resultado = resultado.trim();
+      }
+
+      if (document.getElementById("corregirPuntuacion").checked) {
+        // Corregir espacios antes de signos de puntuación
+        resultado = resultado.replace(/\s+([,.;:!?])/g, "$1");
+        // Asegurar espacio después de signos de puntuación
+        resultado = resultado.replace(/([,.;:!?])([^\s])/g, "$1 $2");
+      }
+
+      if (document.getElementById("puntosComas").checked) {
+        // Reemplazar puntos por comas dentro de comillas (diálogos)
+        resultado = resultado.replace(/"([^"]*?)"/g, function(match, contenido) {
+          // Reemplazar puntos por comas, excepto el último punto si está al final
+          let contenidoModificado = contenido.replace(/\.(?!\s*$)/g, ",");
+          return '"' + contenidoModificado + '"';
+        });
+      }
+
+      if (document.getElementById("capitalizarFrases").checked) {
+        // Capitalizar después de punto, exclamación, interrogación
+        resultado = resultado.replace(/([.!?])\s*([a-záéíóúñü])/g, function(match, p1, p2) {
+          return p1 + " " + p2.toUpperCase();
+        });
+        // Capitalizar la primera letra del texto
+        resultado = resultado.charAt(0).toUpperCase() + resultado.slice(1);
+      }
+
+      if (document.getElementById("saltoDoble").checked) {
+        // Reemplaza punto + espacio + mayúscula por punto + doble salto de línea
+        resultado = resultado.replace(/\. ([A-ZÁÉÍÓÚÑÜ])/g, ".\n\n$1");
+      }
+
+      document.getElementById("resultado").textContent = resultado;
+      actualizarEstadisticas(resultado);
+      
+      const mensaje = translations[currentLanguage]?.messages?.textFormatted || "✅ Texto formateado correctamente";
+      mostrarToast(mensaje, "#28a745");
+    }
+
+    function limpiar() {
+      document.getElementById("entrada").value = "";
+      document.getElementById("resultado").textContent = "";
+      actualizarEstadisticas("");
+      
+      const mensaje = translations[currentLanguage]?.messages?.textCleared || "🗑️ Texto limpiado";
+      mostrarToast(mensaje, "#6c757d");
+    }
+
+    function copiarResultado() {
+      const resultado = document.getElementById("resultado").textContent;
+      
+      if (!resultado.trim()) {
+        const mensaje = translations[currentLanguage]?.messages?.noTextToCopy || "⚠️ No hay texto para copiar";
+        mostrarToast(mensaje, "#ffc107");
+        return;
+      }
+
+      navigator.clipboard.writeText(resultado).then(function() {
+        const mensaje = translations[currentLanguage]?.messages?.textCopied || "📋 Texto copiado al portapapeles";
+        mostrarToast(mensaje, "#28a745");
+      }).catch(function() {
+        // Fallback para navegadores que no soportan clipboard API
+        const textArea = document.createElement("textarea");
+        textArea.value = resultado;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        
+        const mensaje = translations[currentLanguage]?.messages?.textCopied || "📋 Texto copiado al portapapeles";
+        mostrarToast(mensaje, "#28a745");
+      });
+    }
+
+    function actualizarEstadisticas(texto) {
+      const caracteres = texto.length;
+      const palabras = texto.trim() ? texto.trim().split(/\s+/).length : 0;
+      const parrafos = texto.trim() ? texto.split(/\n\s*\n/).length : 0;
+
+      document.getElementById("caracteres").textContent = caracteres;
+      document.getElementById("palabras").textContent = palabras;
+      document.getElementById("parrafos").textContent = parrafos;
+    }
+
+    function mostrarToast(mensaje, color = "#28a745") {
+      const toast = document.getElementById("toast");
+      toast.textContent = mensaje;
+      toast.style.background = color;
+      toast.classList.add("show");
+      
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+
+    // Actualizar estadísticas en tiempo real
+    document.getElementById("entrada").addEventListener("input", function() {
+      actualizarEstadisticas(this.value);
+    });
+
+    // Atajos de teclado
+    document.addEventListener("keydown", function(e) {
+      if (e.ctrlKey && e.key === "Enter") {
+        formatear();
+      } else if (e.ctrlKey && e.key === "l") {
+        e.preventDefault();
+        limpiar();
+      } else if (e.ctrlKey && e.key === "k") {
+        e.preventDefault();
+        copiarResultado();
+      }
+    });
+
+    // Inicializar aplicación
+    window.addEventListener('DOMContentLoaded', async function() {
+      await inicializarIdioma();
+      actualizarEstadisticas(document.getElementById("entrada").value);
+    });
+  </script>
+</body>
+</html>

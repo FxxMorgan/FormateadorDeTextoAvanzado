@@ -1,0 +1,51 @@
+{
+  "language": {
+    "code": "REPLACE_WITH_LANGUAGE_CODE",
+    "name": "REPLACE_WITH_NATIVE_NAME",
+    "flag": "REPLACE_WITH_FLAG_EMOJI"
+  },
+  "ui": {
+    "title": "TRANSLATE: Advanced Text Formatter",
+    "subtitle": "TRANSLATE: Professional tool to format and improve your texts",
+    "originalTextTitle": "TRANSLATE: 📝 Original Text",
+    "formattedTextTitle": "TRANSLATE: ✅ Formatted Text",
+    "keyboardShortcuts": "TRANSLATE: ⌨️ Keyboard shortcuts:",
+    "buttons": {
+      "format": "TRANSLATE: ✨ Format Text",
+      "clear": "TRANSLATE: 🗑️ Clear",
+      "copy": "TRANSLATE: 📋 Copy Result",
+      "copyShort": "TRANSLATE: Copy"
+    },
+    "stats": {
+      "characters": "TRANSLATE: Characters:",
+      "words": "TRANSLATE: Words:",
+      "paragraphs": "TRANSLATE: Paragraphs:"
+    },
+    "shortcuts": {
+      "format": "TRANSLATE: Format",
+      "clear": "TRANSLATE: Clear",
+      "copy": "TRANSLATE: Copy result"
+    }
+  },
+  "options": {
+    "doubleLineBreak": "TRANSLATE: Double line break after period",
+    "removeExtraSpaces": "TRANSLATE: Remove extra spaces",
+    "capitalizeSentences": "TRANSLATE: Capitalize sentence beginnings",
+    "fixPunctuation": "TRANSLATE: Fix spacing in punctuation",
+    "dotsToCommasInDialogue": "TRANSLATE: Replace dots with commas in dialogues"
+  },
+  "messages": {
+    "enterText": "TRANSLATE: ⚠️ Please enter some text to format",
+    "textFormatted": "TRANSLATE: ✅ Text formatted successfully",
+    "textCleared": "TRANSLATE: 🗑️ Text cleared",
+    "textCopied": "TRANSLATE: 📋 Text copied to clipboard",
+    "noTextToCopy": "TRANSLATE: ⚠️ No text to copy"
+  },
+  "placeholders": {
+    "inputText": "TRANSLATE: Paste your text here to format...",
+    "outputText": "TRANSLATE: The formatted text will appear here..."
+  },
+  "languageSelector": {
+    "tooltip": "TRANSLATE: Change language / Cambiar idioma"
+  }
+}
