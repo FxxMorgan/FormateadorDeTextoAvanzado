@@ -24,7 +24,16 @@
     "shortcuts": {
       "format": "Format",
       "clear": "Clear",
-      "copy": "Copy result"
+      "copy": "Copy result",
+      "theme": "Toggle theme"
+    },
+    "views": {
+      "raw": "Code",
+      "html": "HTML View"
+    },
+    "theme": {
+      "dark": "Switch to light mode",
+      "light": "Switch to dark mode"
     }
   },
   "options": {

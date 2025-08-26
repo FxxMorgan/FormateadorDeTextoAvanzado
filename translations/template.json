@@ -24,7 +24,16 @@
     "shortcuts": {
       "format": "TRANSLATE: Format",
       "clear": "TRANSLATE: Clear",
-      "copy": "TRANSLATE: Copy result"
+      "copy": "TRANSLATE: Copy result",
+      "theme": "TRANSLATE: Toggle theme"
+    },
+    "views": {
+      "raw": "TRANSLATE: Code",
+      "html": "TRANSLATE: HTML View"
+    },
+    "theme": {
+      "dark": "TRANSLATE: Switch to light mode",
+      "light": "TRANSLATE: Switch to dark mode"
     }
   },
   "options": {

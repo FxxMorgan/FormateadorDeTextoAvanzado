@@ -24,7 +24,16 @@
     "shortcuts": {
       "format": "Formatear",
       "clear": "Limpiar",
-      "copy": "Copiar resultado"
+      "copy": "Copiar resultado",
+      "theme": "Cambiar tema"
+    },
+    "views": {
+      "raw": "Código",
+      "html": "Vista HTML"
+    },
+    "theme": {
+      "dark": "Cambiar a modo claro",
+      "light": "Cambiar a modo oscuro"
     }
   },
   "options": {
